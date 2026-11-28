@@ -23,6 +23,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Getting Started', slug: 'guides/getting_started' },
 						{ label: 'Add-ons', slug: 'guides/addons' },
+						{ label: 'Authentication', slug: 'guides/auth' },
 						{ label: 'Conditional Statements', slug: 'guides/stmt' },
 						{ label: 'Custom Databases', slug: 'guides/custom_dbs' },
 						{ label: 'Custom Functions', slug: 'guides/custom_functions' },
