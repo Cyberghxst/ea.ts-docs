@@ -1,14 +1,10 @@
 ---
 title: $async
-description: Wraps a function to be executed asynchronously.
+description: Runs code in a scope where the $promise functions are available, awaits it and returns its result.
 ---
 
-Wraps a function to be executed asynchronously.
+Runs code in a scope where the $promise functions are available, awaits it and returns its result.
 ## Parameters
-| Name |             Description             | Enforced | Default Value |
-|------|-------------------------------------|----------|---------------|
-| Code | The code to execute asynchronously. | Yes      | None          |
-## Example
-```eats
-$async[code]
-```
+| Name   | Description                           | Enforced   | Default Value   |
+|--------|---------------------------------------|------------|-----------------|
+| Code   | The code to execute asynchronously.   | Yes        | None            |
