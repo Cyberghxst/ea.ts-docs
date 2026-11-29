@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import lucode from 'lucode-starlight';
 import { bundledLanguages } from 'shiki';
 import { readFileSync } from 'fs';
 
@@ -17,12 +18,24 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Cyberghxst/ea.ts-docs' },
 				{ icon: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/easy-api.ts' }
 			],
+			plugins: [
+				lucode({
+					navLinks: [
+						{ label: 'Guides', link: '/guides/getting_started/' },
+						{ label: 'Functions', link: '/functions/math/abs/' },
+						{ label: 'Tools', link: '/tools/index-generator/' },
+					],
+					footerText:
+						'Documentation for [easy-api.ts](https://github.com/Cyberghxst/easy-api.ts) — built with [Astro](https://astro.build), [Starlight](https://starlight.astro.build) and [Lucode](https://lucas-labs.github.io/lucode-starlight-theme/).',
+				}),
+			],
 			sidebar: [
 				{
 					label: 'Guides',
 					items: [
 						{ label: 'Getting Started', slug: 'guides/getting_started' },
 						{ label: 'Add-ons', slug: 'guides/addons' },
+						{ label: 'Async Tasks', slug: 'guides/async' },
 						{ label: 'Authentication', slug: 'guides/auth' },
 						{ label: 'Conditional Statements', slug: 'guides/stmt' },
 						{ label: 'Cookbook', slug: 'guides/cookbook' },
