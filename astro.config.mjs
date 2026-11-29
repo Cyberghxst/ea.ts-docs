@@ -29,6 +29,7 @@ export default defineConfig({
 						{ label: 'Custom Databases', slug: 'guides/custom_dbs' },
 						{ label: 'Custom Functions', slug: 'guides/custom_functions' },
 						{ label: 'Loading Custom Functions', slug: 'guides/load_functions' },
+						{ label: 'Migration from v2 to v3', slug: 'guides/migration-v2-v3' },
 						{ label: 'Escapers', slug: 'guides/escapers' },
 						{ label: 'Not Found Handler', slug: 'guides/not_found_handler' },
 						{ label: 'Placeholders', slug: 'guides/placeholders' },
