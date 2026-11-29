@@ -1,0 +1,253 @@
+<div class="index-generator" id="index-generator">
+	<div class="ig-settings">
+		<div class="ig-row">
+			<label>
+				Module system
+				<select id="ig-module">
+					<option value="cjs" selected>CommonJS (require)</option>
+					<option value="esm">ESM (import)</option>
+				</select>
+			</label>
+			<label>
+				Host
+				<input id="ig-host" type="text" value="localhost" />
+			</label>
+			<label>
+				Port
+				<input id="ig-port" type="number" value="3000" min="1" max="65535" />
+			</label>
+		</div>
+		<div class="ig-row">
+			<label class="ig-check">
+				<input id="ig-reverse" type="checkbox" />
+				Reverse reading <code>reverse: true</code>
+			</label>
+			<label class="ig-check">
+				<input id="ig-dots" type="checkbox" />
+				Colon syntax <code>dots: true</code> (<code>$fn:[]</code>)
+			</label>
+		</div>
+	</div>
+
+	<h3>Routes</h3>
+	<div id="ig-routes"></div>
+	<button type="button" class="sl-link-button secondary ig-add" id="ig-add-route">
+		+ Add route
+	</button>
+
+	<h3>Your index.js</h3>
+	<div class="ig-output-bar">
+		<button type="button" class="sl-link-button primary" id="ig-copy">Copy</button>
+		<button type="button" class="sl-link-button" id="ig-download">Download index.js</button>
+		<span id="ig-copied" class="ig-copied" hidden>Copied!</span>
+	</div>
+	<pre class="ig-output"><code id="ig-output"></code></pre>
+</div>
+
+<style>
+	.index-generator {
+		border: 1px solid var(--sl-color-gray-5, #ccc);
+		border-radius: 0.5rem;
+		padding: 1rem 1.25rem;
+		margin: 1.5rem 0;
+	}
+	.index-generator h3 {
+		margin-top: 1.25rem;
+	}
+	.ig-settings {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.ig-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		align-items: end;
+	}
+	.ig-row label {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+	.ig-row input[type='text'],
+	.ig-row input[type='number'],
+	.ig-row select,
+	.ig-route input,
+	.ig-route select,
+	.ig-route textarea {
+		font: inherit;
+		font-weight: 400;
+		color: var(--sl-color-text, inherit);
+		background: var(--sl-color-bg, transparent);
+		border: 1px solid var(--sl-color-gray-4, #999);
+		border-radius: 0.375rem;
+		padding: 0.375rem 0.5rem;
+	}
+	.ig-check {
+		flex-direction: row !important;
+		align-items: center;
+		font-weight: 400 !important;
+	}
+	.ig-route {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5, #ccc);
+		border-radius: 0.5rem;
+		padding: 0.75rem;
+		margin-bottom: 0.75rem;
+	}
+	.ig-route-top {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		align-items: center;
+	}
+	.ig-route-top select,
+	.ig-route-top input {
+		flex: 0 0 auto;
+	}
+	.ig-route-top input[name='url'] {
+		flex: 1 1 12rem;
+	}
+	.ig-route textarea {
+		width: 100%;
+		min-height: 4.5rem;
+		font-family: ui-monospace, monospace;
+		resize: vertical;
+	}
+	.ig-remove {
+		margin-left: auto;
+		background: none;
+		border: none;
+		color: var(--sl-color-text-accent, #e5484d);
+		cursor: pointer;
+		font: inherit;
+	}
+	.ig-add {
+		margin-top: 0.25rem;
+	}
+	.ig-output-bar {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		margin-bottom: 0.5rem;
+	}
+	.ig-copied {
+		font-size: 0.875rem;
+		color: var(--sl-color-green, #0a7d32);
+	}
+	.ig-output {
+		margin: 0;
+		max-height: 28rem;
+		overflow: auto;
+	}
+	.ig-output code {
+		white-space: pre;
+	}
+</style>
+
+<script>
+	import { generateIndex } from '../lib/generateIndex.js';
+
+	const routesEl = document.getElementById('ig-routes');
+	const outputEl = document.getElementById('ig-output');
+	const moduleEl = document.getElementById('ig-module');
+	const hostEl = document.getElementById('ig-host');
+	const portEl = document.getElementById('ig-port');
+	const reverseEl = document.getElementById('ig-reverse');
+	const dotsEl = document.getElementById('ig-dots');
+
+	const JSON_DEFAULT = '{\n    "hello": "world"\n}';
+
+	function routeElement(route) {
+		const el = document.createElement('div');
+		el.className = 'ig-route';
+		el.innerHTML = `
+			<div class="ig-route-top">
+				<select name="method">
+					<option value="get">GET</option>
+					<option value="post">POST</option>
+					<option value="put">PUT</option>
+					<option value="patch">PATCH</option>
+					<option value="delete">DELETE</option>
+				</select>
+				<input name="url" type="text" value="/hello" placeholder="/hello" />
+				<select name="replyType">
+					<option value="json">JSON</option>
+					<option value="text">Text</option>
+					<option value="redirect">Redirect</option>
+				</select>
+				<button type="button" class="ig-remove" title="Remove route">Remove</button>
+			</div>
+			<textarea name="body" spellcheck="false"></textarea>
+		`;
+		el.querySelector('[name="method"]').value = route.method || 'get';
+		el.querySelector('[name="url"]').value = route.url || '/hello';
+		el.querySelector('[name="replyType"]').value = route.replyType || 'json';
+		el.querySelector('[name="body"]').value = route.body ?? JSON_DEFAULT;
+		el.querySelector('.ig-remove').addEventListener('click', () => {
+			el.remove();
+			update();
+		});
+		el.querySelector('[name="replyType"]').addEventListener('change', (event) => {
+			const body = el.querySelector('[name="body"]');
+			if (event.target.value === 'json') body.value = JSON_DEFAULT;
+			if (event.target.value === 'text') body.value = 'Hello, world!';
+			if (event.target.value === 'redirect') body.value = 'https://example.com';
+			update();
+		});
+		return el;
+	}
+
+	function readRoutes() {
+		return [...routesEl.querySelectorAll('.ig-route')].map((el) => ({
+			method: el.querySelector('[name="method"]').value,
+			url: el.querySelector('[name="url"]').value.trim(),
+			replyType: el.querySelector('[name="replyType"]').value,
+			body: el.querySelector('[name="body"]').value,
+		}));
+	}
+
+	function update() {
+		const code = generateIndex({
+			moduleSystem: moduleEl.value,
+			host: hostEl.value.trim() || 'localhost',
+			port: Number(portEl.value) || 3000,
+			reverse: reverseEl.checked,
+			dots: dotsEl.checked,
+			routes: readRoutes(),
+		});
+		outputEl.textContent = code;
+	}
+
+	routesEl.appendChild(
+		routeElement({ method: 'get', url: '/hello', replyType: 'json', body: JSON_DEFAULT })
+	);
+	document.getElementById('ig-add-route').addEventListener('click', () => {
+		routesEl.appendChild(
+			routeElement({ method: 'get', url: '/hello', replyType: 'json', body: JSON_DEFAULT })
+		);
+		update();
+	});
+	document.getElementById('index-generator').addEventListener('input', update);
+	document.getElementById('index-generator').addEventListener('change', update);
+	document.getElementById('ig-copy').addEventListener('click', async () => {
+		await navigator.clipboard.writeText(outputEl.textContent);
+		const hint = document.getElementById('ig-copied');
+		hint.hidden = false;
+		setTimeout(() => (hint.hidden = true), 1500);
+	});
+	document.getElementById('ig-download').addEventListener('click', () => {
+		const blob = new Blob([outputEl.textContent], { type: 'text/javascript' });
+		const a = document.createElement('a');
+		a.href = URL.createObjectURL(blob);
+		a.download = 'index.js';
+		a.click();
+		URL.revokeObjectURL(a.href);
+	});
+	update();
+</script>

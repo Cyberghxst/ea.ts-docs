@@ -1,0 +1,31 @@
+---
+title: index.js Generator
+description: Generate a ready-to-run index.js for your easy-api.ts project.
+---
+
+# index.js Generator
+
+Pick your server settings and routes, and the tool builds a complete `index.js` you can copy into your project. Install the package first:
+
+```bash
+npm install easy-api.ts
+```
+
+Then run the generated file with `node index.js` (or `bun index.js`) and visit your routes.
+
+import IndexGenerator from '../../../components/IndexGenerator.astro';
+
+<IndexGenerator />
+
+## How it works
+
+- **Module system**: CommonJS (`require`) or ESM (`import`). Both work with the package.
+- **Host and port**: where `api.connect()` listens. Defaults are `localhost` and `3000`.
+- **Reverse reading**: enables bottom-to-top execution (`reverse: true`).
+- **Colon syntax**: enables the `$fn:[]` syntax (`dots: true`).
+- **Routes**: each route becomes an `api.route()` call. Pick a method, a URL and a reply type:
+  - **JSON** answers with `$setType[json]` and the body you write.
+  - **Text** answers with `$setType[other]` and plain text.
+  - **Redirect** answers with `$setType[redirect]` and the URL to redirect to.
+
+For more on what each route can do, see the [Functions](/ea.ts-docs/functions/reply/) reference and the [Getting Started](/ea.ts-docs/guides/getting_started/) guide.
