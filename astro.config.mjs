@@ -23,6 +23,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Getting Started', slug: 'guides/getting_started' },
 						{ label: 'Add-ons', slug: 'guides/addons' },
+						{ label: 'Async Tasks', slug: 'guides/async' },
 						{ label: 'Authentication', slug: 'guides/auth' },
 						{ label: 'Conditional Statements', slug: 'guides/stmt' },
 						{ label: 'Custom Databases', slug: 'guides/custom_dbs' },
@@ -43,104 +44,9 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Array',
+					label: 'Functions',
 					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/array' } }]
-				},
-				{
-					label: 'Auth',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/auth' } }]
-				},
-				{
-					label: 'Boolean',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/boolean' } }]
-				},
-				{
-					label: 'Buffer',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/buffer' } }]
-				},
-				{
-					label: 'Canvas',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/canvas' } }]
-				},
-				{
-					label: 'Condition',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/condition' } }]
-				},
-				{
-					label: 'Core',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/core' } }]
-				},
-				{
-					label: 'Date',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/date' } }]
-				},
-				{
-					label: 'File System',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/fs' } }]
-				},
-				{
-					label: 'HTTP',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/http' } }]
-				},
-				{
-					label: 'Info',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/info' } }]
-				},
-				{
-					label: 'Math',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/math' } }]
-				},
-				{
-					label: 'Middleware',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/middleware' } }]
-				},
-				{
-					label: 'Object',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/object' } }]
-				},
-				{
-					label: 'Other',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/other' } }]
-				},
-				{
-					label: 'Promise',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/promise' } }]
-				},
-				{
-					label: 'Statement',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/statement' } }]
-				},
-				{
-					label: 'String',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/string' } }]
-				},
-				{
-					label: 'Variables',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/variables' } }]
-				},
-				{
-					label: 'Try',
-					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions/xtry' } }]
+					items: [{ autogenerate: { directory: '/functions' } }]
 				}
 			]
 		}),
