@@ -79,8 +79,11 @@ $stmt[
     ]
 
     $else[
-        $setCode[401]
-        $reply[invalid credentials]
+        $reply[
+            $setCode[401]
+            $setType[other]
+            $setBody[invalid credentials]
+        ]
     ]
 ]
 ```
