@@ -37,6 +37,12 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'Tools',
+					items: [
+						{ label: 'index.js Generator', slug: 'tools/index-generator' },
+					],
+				},
+				{
 					label: 'Functions',
 					collapsed: true,
 					items: [{ autogenerate: { directory: '/functions' } }]
