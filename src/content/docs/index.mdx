@@ -3,7 +3,7 @@ title: Home
 template: splash
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 import Logo from '../../assets/eats.png';
 
 <div style="text-align:center; margin: 2rem 0 3rem;">
@@ -24,9 +24,21 @@ import Logo from '../../assets/eats.png';
     Create APIs using a simple DSL powered by Fastify.
   </p>
 
+  <p style="margin-top:0.5rem;">
+    Documentation for <strong>v3</strong> — <a href="/ea.ts-docs/functions/abs/">274 functions</a> and counting.
+  </p>
+
   <div style="margin-top:2rem;">
     <a class="sl-link-button primary" href="/ea.ts-docs/guides/getting_started/">
       Getting Started →
+    </a>
+
+    <a
+      class="sl-link-button"
+      href="/ea.ts-docs/tools/index-generator/"
+      style="margin-left:1rem;"
+    >
+      index.js Generator →
     </a>
 
     <a
@@ -38,6 +50,21 @@ import Logo from '../../assets/eats.png';
     </a>
   </div>
 </div>
+
+## Install
+
+<Tabs>
+  <TabItem label="npm">
+    ```bash
+    npm install easy-api.ts
+    ```
+  </TabItem>
+  <TabItem label="bun">
+    ```bash
+    bun add easy-api.ts
+    ```
+  </TabItem>
+</Tabs>
 
 ## Features
 
@@ -65,15 +92,59 @@ import Logo from '../../assets/eats.png';
   <Card title="Reverse Reading" icon="lucide:arrow-up-down">
     Experimental bottom-to-top execution mode.
   </Card>
+
+  <Card title="Built-in Auth" icon="lucide:shield">
+    Sign tokens and hash passwords with $jwtSign and $hashPassword. No extra dependencies.
+  </Card>
+
+  <Card title="Async Tasks" icon="lucide:timer">
+    Run code in parallel with $async and combine it with $promiseAll and $allSettled.
+  </Card>
 </CardGrid>
 
 ## Quick Example
 
-```eats
-$reply[
-    $setCode[200]
-    $setType[json]
-    $setBody[{
+<Tabs>
+  <TabItem label="index.js">
+    ```js
+    const { API } = require("easy-api.ts");
+
+    const api = new API({
+        dots: false,
+        reverse: false,
+    });
+
+    api.route({
+        url: "/hello",
+        method: "get",
+        code: `
+            $reply[
+                $setCode[200]
+                $setType[json]
+                $setBody[{
+                    "hello": "world"
+                }]
+            ]
+        `,
+    });
+
+    api.connect({
+        host: "localhost",
+        port: 3000,
+    });
+    ```
+  </TabItem>
+  <TabItem label="Response">
+    ```bash
+    curl http://localhost:3000/hello
+    ```
+
+    ```json
+    {
         "hello": "world"
-    }]
-]
+    }
+    ```
+  </TabItem>
+</Tabs>
+
+Or skip the setup and generate this file with the [index.js Generator](/ea.ts-docs/tools/index-generator/).
