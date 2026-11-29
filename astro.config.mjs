@@ -23,9 +23,9 @@ export default defineConfig({
 					items: [
 						{ label: 'Getting Started', slug: 'guides/getting_started' },
 						{ label: 'Add-ons', slug: 'guides/addons' },
-						{ label: 'Async Tasks', slug: 'guides/async' },
 						{ label: 'Authentication', slug: 'guides/auth' },
 						{ label: 'Conditional Statements', slug: 'guides/stmt' },
+						{ label: 'Cookbook', slug: 'guides/cookbook' },
 						{ label: 'Custom Databases', slug: 'guides/custom_dbs' },
 						{ label: 'Custom Functions', slug: 'guides/custom_functions' },
 						{ label: 'Loading Custom Functions', slug: 'guides/load_functions' },
