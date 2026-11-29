@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import lucode from 'lucode-starlight';
 import { bundledLanguages } from 'shiki';
 import { readFileSync } from 'fs';
 
@@ -17,17 +16,6 @@ export default defineConfig({
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Cyberghxst/ea.ts-docs' },
 				{ icon: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/easy-api.ts' }
-			],
-			plugins: [
-				lucode({
-					navLinks: [
-						{ label: 'Guides', link: '/guides/getting_started/' },
-						{ label: 'Functions', link: '/functions/abs/' },
-						{ label: 'Tools', link: '/tools/index-generator/' },
-					],
-					footerText:
-						'Documentation for [easy-api.ts](https://github.com/Cyberghxst/easy-api.ts) — built with [Astro](https://astro.build), [Starlight](https://starlight.astro.build) and [Lucode](https://lucas-labs.github.io/lucode-starlight-theme/).',
-				}),
 			],
 			sidebar: [
 				{
@@ -55,9 +43,104 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Functions',
+					label: 'Array',
 					collapsed: true,
-					items: [{ autogenerate: { directory: '/functions' } }]
+					items: [{ autogenerate: { directory: '/functions/array' } }]
+				},
+				{
+					label: 'Auth',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/auth' } }]
+				},
+				{
+					label: 'Boolean',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/boolean' } }]
+				},
+				{
+					label: 'Buffer',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/buffer' } }]
+				},
+				{
+					label: 'Canvas',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/canvas' } }]
+				},
+				{
+					label: 'Condition',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/condition' } }]
+				},
+				{
+					label: 'Core',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/core' } }]
+				},
+				{
+					label: 'Date',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/date' } }]
+				},
+				{
+					label: 'File System',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/fs' } }]
+				},
+				{
+					label: 'HTTP',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/http' } }]
+				},
+				{
+					label: 'Info',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/info' } }]
+				},
+				{
+					label: 'Math',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/math' } }]
+				},
+				{
+					label: 'Middleware',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/middleware' } }]
+				},
+				{
+					label: 'Object',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/object' } }]
+				},
+				{
+					label: 'Other',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/other' } }]
+				},
+				{
+					label: 'Promise',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/promise' } }]
+				},
+				{
+					label: 'Statement',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/statement' } }]
+				},
+				{
+					label: 'String',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/string' } }]
+				},
+				{
+					label: 'Variables',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/variables' } }]
+				},
+				{
+					label: 'Try',
+					collapsed: true,
+					items: [{ autogenerate: { directory: '/functions/xtry' } }]
 				}
 			]
 		}),
